@@ -1,8 +1,9 @@
 use chrono::{DateTime, NaiveDate, Utc};
 use serde::Serialize;
+use utoipa::ToSchema;
 use uuid::Uuid;
 
-#[derive(Serialize)]
+#[derive(Serialize, ToSchema)]
 pub struct PropertyResponse {
     pub id: Uuid,
     pub external_id: String,
@@ -16,7 +17,7 @@ pub struct PropertyResponse {
     pub latest_price: Option<PriceSnapshotResponse>,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, ToSchema)]
 pub struct PriceSnapshotResponse {
     pub amount: i64,
     pub currency: String,

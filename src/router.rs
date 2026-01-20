@@ -3,15 +3,20 @@ use crate::handlers::{
     handler_setup::{health_handler, root_handler},
     property_handler::{create_property, get_property},
 };
+use crate::openapi::ApiDoc;
 use axum::{
     Router,
     routing::{get, post},
 };
+use utoipa::OpenApi;
+use utoipa_swagger_ui::SwaggerUi;
 
 pub fn build_router(app_state: AppState) -> Router {
+    let swagger = SwaggerUi::new("/swagger-ui").url("/api-doc/openapi.json", ApiDoc::openapi());
     // -----------------------
     // Public routes (no middleware)
     // -----------------------
+
     let public_routes = Router::new()
         .route("/", get(root_handler))
         .route("/_health", get(health_handler));
@@ -27,5 +32,8 @@ pub fn build_router(app_state: AppState) -> Router {
             check_secret_header,
         ));
 
-    public_routes.merge(protected_routes).with_state(app_state)
+    public_routes
+        .merge(protected_routes)
+        .merge(swagger)
+        .with_state(app_state)
 }

@@ -1,14 +1,14 @@
 use crate::app::state::AppState;
+use crate::in_models::PropertyInput;
+use crate::out_models::property_response::{PriceSnapshotResponse, PropertyResponse};
+use crate::repositories::PropertyRepository;
 use axum::{
     Json,
     extract::{Path, State},
     http::StatusCode,
 };
-use uuid::Uuid;
 
-use crate::in_models::PropertyInput;
-use crate::out_models::property_response::{PriceSnapshotResponse, PropertyResponse};
-use crate::repositories::PropertyRepository;
+use uuid::Uuid;
 
 use serde::Serialize;
 
@@ -17,6 +17,17 @@ pub struct PropertyOut<T> {
     pub data: T,
 }
 
+#[utoipa::path(
+    post,
+    path = "/api/property",
+    request_body = PropertyInput,
+    responses(
+        (status = 201, description = "Property created", body = String),
+        (status = 400, description = "Invalid input"),
+        (status = 401, description = "Unauthorized")
+    ),
+    tag = "Property"
+)]
 pub async fn create_property(
     State(state): State<AppState>,
     Json(payload): Json<PropertyInput>,
@@ -40,6 +51,19 @@ pub async fn create_property(
     ))
 }
 
+#[utoipa::path(
+    get,
+    path = "/api/property/{id}",
+    params(
+        ("id" = Uuid, Path, description = "Property ID")
+    ),
+    responses(
+        (status = 200, description = "Property found", body = PropertyResponse),
+        (status = 404, description = "Property not found"),
+        (status = 401, description = "Unauthorized")
+    ),
+    tag = "Property"
+)]
 pub async fn get_property(
     State(state): State<AppState>,
     Path(id): Path<Uuid>,

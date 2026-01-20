@@ -1,7 +1,8 @@
 use chrono::NaiveDate;
 use serde::Deserialize;
+use utoipa::ToSchema;
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, ToSchema)]
 pub struct PropertyInput {
     pub external_id: String,
 
@@ -15,6 +16,7 @@ pub struct PropertyInput {
 
     pub market_type: PropertyMarketTypeInput,
 
+    #[schema(value_type = String, format = Date)]
     pub listed_at: NaiveDate,
 
     // Price info
@@ -22,7 +24,7 @@ pub struct PropertyInput {
     pub currency: String,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, ToSchema)]
 #[serde(rename_all = "lowercase")]
 pub enum PropertyMarketTypeInput {
     New,

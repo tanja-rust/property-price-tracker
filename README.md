@@ -28,33 +28,6 @@ flowchart LR
 
 ```
 
-## Database Schema
-
-```mermaid
-erDiagram
-    PROPERTY_LISTING {
-        UUID id PK
-        STRING external_id
-        STRING title
-        STRING description
-        INT sqm
-        STRING city
-        STRING municipality
-        STRING market_type
-        DATE listed_at
-    }
-
-    PRICE_SNAPSHOT {
-        UUID id PK
-        UUID property_id FK
-        INT price_amount
-        STRING currency
-        DATETIME snapshot_at
-    }
-
-    PROPERTY_LISTING ||--o{ PRICE_SNAPSHOT : "has"
-```
-
 ## Running Locally
 
 Set .env file:
@@ -76,3 +49,22 @@ cargo run
 
 
 Server will listen on APP_HOST:APP_PORT.
+
+## 📡 API Endpoints
+
+### Property
+
+| Method | Endpoint | Description |
+|------|---------|-------------|
+| POST | `/api/property` | Create a new property listing with initial price snapshot |
+| GET | `/api/property/{id}` | Get property details by ID |
+
+
+### System
+
+| Method | Endpoint | Description |
+|------|---------|-------------|
+| GET | `/` | Root endpoint |
+| GET | `/_health` | Health check |
+
+## API documentation available at `/swagger-ui`
